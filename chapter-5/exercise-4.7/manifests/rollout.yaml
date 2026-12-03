@@ -20,6 +20,8 @@ spec:
         - setWeight: 100
   template:
     metadata:
+      annotations:
+        gitops-demo: "auto-sync-check"
       labels:
         app: ping-app
     spec:
