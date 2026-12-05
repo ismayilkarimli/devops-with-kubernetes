@@ -51,3 +51,4 @@
 5. [Exercise 4.5](https://github.com/ismayilkarimli/devops-with-kubernetes/tree/main/chapter-5/exercise-4.5) - The project, step 22
 6. [Exercise 4.7](chapter-5/exercise-4.7) - Baby steps to GitOps
 7. [Exercise 4.8](chapter-5/exercise-4.8) - The project, step 24
+8. [Exercise 4.9](chapter-5/exercise-4.9) - The project, step 25
