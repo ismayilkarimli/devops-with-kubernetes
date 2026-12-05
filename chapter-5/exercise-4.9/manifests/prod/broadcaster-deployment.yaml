@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broadcaster
+spec:
+  replicas: 6
+  template:
+    spec:
+      containers:
+        - name: broadcaster
+          env:
+            - name: APP_ENV
+              value: "PROD"

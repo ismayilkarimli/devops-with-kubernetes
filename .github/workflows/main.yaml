@@ -2,9 +2,8 @@ name: Release application
 
 on:
   push:
-    branches:
-      - '**'
-  workflow_dispatch:
+    branches: [main]
+    tags: ['**']
 
 permissions:
   contents: read
@@ -115,3 +114,5 @@ jobs:
             echo "Running $pipeline"
             bash "$pipeline"
           done <<< "$EXERCISE_DIRS"
+        env:
+          DEPLOY_ENV: ${{ github.ref_type == 'tag' && 'prod' || 'stage' }}
