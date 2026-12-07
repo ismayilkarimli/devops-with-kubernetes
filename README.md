@@ -52,3 +52,7 @@
 6. [Exercise 4.7](chapter-5/exercise-4.7) - Baby steps to GitOps
 7. [Exercise 4.8](chapter-5/exercise-4.8) - The project, step 24
 8. [Exercise 4.9](chapter-5/exercise-4.9) - The project, step 25
+
+# Chapter 6
+
+1. [Exercise 5.1](chapter-6/exercise-5.1) - DIY CRD & Controller
