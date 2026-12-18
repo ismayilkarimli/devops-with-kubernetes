@@ -56,3 +56,4 @@
 # Chapter 6
 
 1. [Exercise 5.1](chapter-6/exercise-5.1) - DIY CRD & Controller
+2. [Exercise 5.2](chapter-6/exercise-5.2) - Getting started with Istio service mesh

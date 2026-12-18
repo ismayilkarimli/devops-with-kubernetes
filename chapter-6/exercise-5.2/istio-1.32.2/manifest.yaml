@@ -1,0 +1,37 @@
+architectures:
+- linux/amd64
+- linux/arm64
+dashboards:
+  istio-extension-dashboard: 13277
+  istio-mesh-dashboard: 7639
+  istio-performance-dashboard: 11829
+  istio-service-dashboard: 7636
+  istio-workload-dashboard: 7630
+  pilot-dashboard: 7645
+  ztunnel-dashboard: 21306
+dependencies:
+  api:
+    goversionenabled: true
+    sha: 22190d5fd67fd2d7417d16b5be8f946de5850991
+  client-go:
+    goversionenabled: true
+    sha: 8be4d017b71a671ca802c5a49b621c8daf7a1555
+  envoy:
+    sha: 52965b5b68378d2edf99df001cf7e087393eecde
+  istio:
+    goversionenabled: true
+    sha: 6aa211025f72fd9e96f37d3b0b3a8502dedafacc
+  proxy:
+    sha: 71d572ccfefdce11148a097b1e52c62cca436d64
+  release-builder:
+    sha: 38f8b410ad1569257f3a877edae84ab2d105338a
+  test-infra:
+    sha: f15fa894f1e5c0e2944a1ee8e969341a672bb47f
+  tools:
+    sha: 6d7faec52ba07c8bc98e2defd6fc4e3ce03d4f1a
+  ztunnel:
+    sha: 81b0370f4bb094e15da53eeeb89bbe958d5dadc2
+docker: docker.io/istio
+dockerOutput: tar
+skipGenerateBillOfMaterials: false
+version: 1.32.2
