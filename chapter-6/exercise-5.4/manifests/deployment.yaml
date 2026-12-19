@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wiki-archive-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wiki-archive
+  template:
+    metadata:
+      labels:
+        app: wiki-archive
+    spec:
+      containers:
+        - name: wiki-container
+          image: nginx:stable-alpine-slim
+          volumeMounts:
+            - name: archive
+              mountPath: /usr/share/nginx/html
+      initContainers:
+        - name: init
+          image: curlimages/curl:latest
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              curl -fsSL https://en.wikipedia.org/wiki/Kubernetes \
+                -o /usr/share/nginx/html/index.html
+          volumeMounts:
+            - name: archive
+              mountPath: /usr/share/nginx/html
+        - name: wiki-fetcher
+          image: curlimages/curl:latest
+          restartPolicy: Always
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              while true; do
+                random=$(od -An -N2 -tu2 /dev/urandom)
+                sleep "$((300 + random % 601))"
+                if curl -fsSL https://en.wikipedia.org/wiki/Special:Random \
+                  -o /usr/share/nginx/html/index.html.tmp; then
+                  mv /usr/share/nginx/html/index.html.tmp /usr/share/nginx/html/index.html
+                fi
+              done
+          volumeMounts:
+            - name: archive
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: archive
+          emptyDir: {}

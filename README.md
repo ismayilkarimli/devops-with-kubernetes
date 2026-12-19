@@ -58,3 +58,4 @@
 1. [Exercise 5.1](chapter-6/exercise-5.1) - DIY CRD & Controller
 2. [Exercise 5.2](chapter-6/exercise-5.2) - Getting started with Istio service mesh
 3. [Exercise 5.3](chapter-6/exercise-5.3) - Log app, the Service Mesh Edition
+4. [Exercise 5.4](chapter-6/exercise-5.4) - Wikipedia with init and sidecar
