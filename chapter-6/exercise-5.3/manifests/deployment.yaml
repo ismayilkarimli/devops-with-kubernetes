@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-app-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-app
+  template:
+    metadata:
+      labels:
+        app: ping-app
+    spec:
+      volumes:
+        - name: config-map-volume
+          configMap:
+            name: ping-app-cm
+      containers:
+        - name: ping-app
+          image: ismayilkarimli/devops-with-kubernetes/ping-app:5.3
+          imagePullPolicy: IfNotPresent
+          readinessProbe:
+            exec:
+              command: ["/server", "--check-db"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: ping-app-cm
+                  key: DATABASE_URL
+        - name: log-app
+          image: ismayilkarimli/devops-with-kubernetes/log-app:5.3
+          imagePullPolicy: IfNotPresent
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 5
+          volumeMounts:
+            - name: config-map-volume
+              mountPath: /etc/config
+              readOnly: true
+          env:
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: ping-app-cm
+                  key: MESSAGE
+            - name: PONG_SERVICE_URL
+              value: http://ping-app-svc:2346/pings
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greeting-app-v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeting-app
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: greeting-app
+        version: v1
+    spec:
+      containers:
+        - name: greeting-app
+          image: ismayilkarimli/devops-with-kubernetes/greeting-app:5.3
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: VERSION
+              value: "1"
+            - name: PORT
+              value: "8080"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greeting-app-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeting-app
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: greeting-app
+        version: v2
+    spec:
+      containers:
+        - name: greeting-app
+          image: ismayilkarimli/devops-with-kubernetes/greeting-app:5.3
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: VERSION
+              value: "2"
+            - name: PORT
+              value: "8080"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 5
